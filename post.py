@@ -14,12 +14,14 @@ CAPTIONS = {
  "09-karen-eagle.mp4": "Karen asked for the manager \U0001F602 #smartybum #3danimation #funny #relatable #comedy",
  "10-moose.mp4": "Never argue with a parking inspector \U0001F602 #smartybum #3danimation #funny #comedy",
 }
+VDIR = "videos" if os.path.isdir("videos") else "."
+PREFIX = (VDIR + "/") if VDIR != "." else ""
 state = json.load(open("posted.json")) if os.path.exists("posted.json") else []
-todo = [f for f in sorted(os.listdir("videos")) if f.endswith(".mp4") and f not in state]
+todo = [f for f in sorted(os.listdir(VDIR)) if f.endswith(".mp4") and f not in state]
 if not todo:
     print("No new videos in the queue."); sys.exit(0)
 name = todo[0]
-url = f"https://raw.githubusercontent.com/{REPO}/main/videos/{urllib.parse.quote(name)}"
+url = f"https://raw.githubusercontent.com/{REPO}/main/{PREFIX}{urllib.parse.quote(name)}"
 cap = CAPTIONS.get(name, "Smarty Bum strikes again \U0001F602 #smartybum #3danimation #funny #comedy")
 print("Posting", name, url)
 r = requests.post(f"{GRAPH}/{IG}/media", data={"media_type": "REELS", "video_url": url, "caption": cap, "share_to_feed": "true", "access_token": TOKEN}); print(r.text); r.raise_for_status()
